@@ -1,0 +1,29 @@
+
+pipeline {
+    agent any
+
+    stages {
+
+        stage('Checkout') {
+            steps {
+                checkout scm
+            }
+        }
+
+        stage('Build') {
+            steps {
+                echo 'Building HTML CSS Project'
+                bat 'dir'
+            }
+        }
+
+        stage('Deploy') {
+            steps {
+                bat 'if not exist C:\\DevOpsWebsite mkdir C:\\DevOpsWebsite'
+                bat 'copy /Y index.html C:\\DevOpsWebsite\\'
+                bat 'copy /Y style.css C:\\DevOpsWebsite\\'
+                echo 'Deployment Successful'
+            }
+        }
+    }
+}
